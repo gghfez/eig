@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Changed
+
+- `/share` creates a private GitHub gist by default and uploads to Radius only when `sessionShareDestination` is `"radius"`; the `"auto"` value, which uploaded to Radius whenever Radius was signed in, is gone and falls back to `"gist"`
+- Provider lists in `/login` and `/logout` are sorted by name, without "preferred partner" providers placed first, marked with ✦ or animated in brand colors
+
+### Removed
+
+- Removed the fullscreen Pi to Radius animation that played on first start and offered the Radius sign-up, the `/radius` command, and the `radiusIntroShown` setting
+- Removed the extra animated "Sign in with Radius" option and the Radius pitch from the `/login` menus; Radius stays available as an ordinary provider (`/login radius`)
+
 ### Fixed
 
 - Fixed llama.cpp thinking levels: models whose chat template reports reasoning effort levels (llama.cpp's `chat_template_caps.reasoning_effort_levels`, such as Qwen3.8 with `low`, `medium`, `xhigh`) now offer exactly those levels and send them as `reasoning_effort`, instead of only off and medium with the template's default effort; sleeping models keep their thinking levels, and unloaded models keep the levels a refresh found while they ran ([#10702](https://github.com/earendil-works/pi/issues/10702))

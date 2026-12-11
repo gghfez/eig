@@ -53,7 +53,7 @@ export function exportSessionForShare(filePath: string, session: AgentSession): 
 	);
 }
 
-/** Share the current session through Radius, falling back to a private gist. */
+/** Share the current session as a private gist, or through Radius when `sessionShareDestination` is "radius". */
 export async function shareSession(context: SessionShareContext): Promise<void> {
 	let tempDir: string;
 	try {
@@ -73,13 +73,11 @@ export async function shareSession(context: SessionShareContext): Promise<void> 
 			context.showError(`Failed to export session: ${error instanceof Error ? error.message : "Unknown error"}`);
 			return;
 		}
-		const destination = context.session.settingsManager.getSessionShareDestination();
-		if (destination !== "gist") {
-			if (await tryShareViaRadius(jsonlFile, context)) return;
-			if (destination === "radius") {
+		if (context.session.settingsManager.getSessionShareDestination() === "radius") {
+			if (!(await tryShareViaRadius(jsonlFile, context))) {
 				context.showError("Radius authentication is not configured. Run '/login radius' first.");
-				return;
 			}
+			return;
 		}
 
 		try {

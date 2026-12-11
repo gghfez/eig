@@ -546,10 +546,9 @@ export class SettingsSelectorComponent extends Container {
 			{
 				id: "share-destination",
 				label: "Session share destination",
-				description:
-					"Where to upload sessions with /share (auto prefers Radius when authenticated, otherwise GitHub Gist)",
+				description: "Where to upload sessions with /share (GitHub Gist or Radius)",
 				currentValue: config.sessionShareDestination,
-				values: ["auto", "gist", "radius"],
+				values: ["gist", "radius"],
 			},
 			{
 				id: "http-idle-timeout",

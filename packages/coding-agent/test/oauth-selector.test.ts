@@ -1,4 +1,4 @@
-import { setKeybindings, type TUI } from "@earendil-works/pi-tui";
+import { setKeybindings } from "@earendil-works/pi-tui";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { KeybindingsManager } from "../src/core/keybindings.ts";
 import {
@@ -192,7 +192,7 @@ describe("OAuthSelectorComponent", () => {
 		expect(stripAnsi(selector.render(120).join("\n"))).toContain("✓ command in models.json");
 	});
 
-	it("lists preferred partners first, then the rest alphabetically", () => {
+	it("lists providers alphabetically, with no provider promoted", () => {
 		const getLoginProviderOptions = (
 			InteractiveMode as unknown as {
 				prototype: {
@@ -223,46 +223,16 @@ describe("OAuthSelectorComponent", () => {
 		};
 
 		expect(getLoginProviderOptions.call(fakeThis).map(({ id, authType }) => `${id}:${authType}`)).toEqual([
-			"radius:oauth",
-			"openrouter:oauth",
-			"openrouter:api_key",
 			"anthropic:api_key",
 			"google:api_key",
+			"openrouter:oauth",
+			"openrouter:api_key",
+			"radius:oauth",
 			"zai:api_key",
 		]);
 	});
 
-	it("shows the brand style of a preferred partner only on its selected row", () => {
-		const tui = { requestRender: () => {} } as unknown as TUI;
-		const providers = [
-			{ id: "radius", name: "Radius", authType: "oauth" as const },
-			{ id: "openrouter", name: "OpenRouter", authType: "api_key" as const },
-		];
-		const selector = new OAuthSelectorComponent(
-			"login",
-			providers,
-			() => {},
-			() => {},
-			undefined,
-			tui,
-		);
-		try {
-			const output = selector.render(120).join("\n");
-			expect(output).not.toContain(theme.fg("accent", "Radius"));
-			expect(output).toContain(theme.fg("text", "OpenRouter"));
-			expect(stripAnsi(output)).toContain("→ Radius");
-
-			selector.handleInput("\x1b[B");
-			const moved = selector.render(120).join("\n");
-			expect(moved).toContain(theme.fg("text", "Radius"));
-			expect(moved).not.toContain(theme.fg("accent", "OpenRouter"));
-			expect(stripAnsi(moved)).toContain("→ OpenRouter");
-		} finally {
-			selector.dispose();
-		}
-	});
-
-	it("keeps the accent style without a TUI to animate in", () => {
+	it("shows the selected row in the accent style", () => {
 		const selector = new OAuthSelectorComponent(
 			"login",
 			[{ id: "openrouter", name: "OpenRouter", authType: "api_key" }],
@@ -273,7 +243,7 @@ describe("OAuthSelectorComponent", () => {
 		expect(selector.render(120).join("\n")).toContain(theme.fg("accent", "OpenRouter"));
 	});
 
-	it("marks preferred partners with a star", () => {
+	it("shows no partner markers", () => {
 		const selector = new OAuthSelectorComponent(
 			"login",
 			[
@@ -286,8 +256,8 @@ describe("OAuthSelectorComponent", () => {
 		);
 
 		const output = stripAnsi(selector.render(120).join("\n"));
-		expect(output).toContain("→ Radius ✦ [subscription]");
-		expect(output).toContain("  OpenRouter ✦ [API key]");
+		expect(output).toContain("→ Radius [subscription]");
+		expect(output).toContain("  OpenRouter [API key]");
 		expect(output).toContain("  Anthropic [API key]");
 	});
 

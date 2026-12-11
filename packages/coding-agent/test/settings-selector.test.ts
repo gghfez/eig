@@ -67,7 +67,7 @@ describe("SettingsSelectorComponent", () => {
 	it("cycles through share destinations", () => {
 		const onSessionShareDestinationChange = vi.fn();
 		const config = {
-			sessionShareDestination: "auto",
+			sessionShareDestination: "gist",
 			warnings: {},
 			defaultModel: "not set",
 			availableDefaultModels: [],
@@ -81,9 +81,9 @@ describe("SettingsSelectorComponent", () => {
 		const list = new SettingsSelectorComponent(config, callbacks).getSettingsList();
 		list.selectItem("share-destination");
 
-		for (let i = 0; i < 3; i++) list.handleInput("\r");
+		for (let i = 0; i < 2; i++) list.handleInput("\r");
 
-		expect(onSessionShareDestinationChange.mock.calls.flat()).toEqual(["gist", "radius", "auto"]);
+		expect(onSessionShareDestinationChange.mock.calls.flat()).toEqual(["radius", "gist"]);
 	});
 
 	it("toggles individual notices in the notices submenu", () => {

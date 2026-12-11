@@ -56,7 +56,7 @@ describe("shareSession", () => {
 					getBranch: () => [],
 				},
 				state: { systemPrompt: name, tools: [] },
-				settingsManager: { getSessionShareDestination: () => "auto" },
+				settingsManager: { getSessionShareDestination: () => "gist" },
 				modelRuntime: { getProvider: () => undefined },
 				exportToHtml: async (filePath: string) => {
 					writeFileSync(filePath, name);

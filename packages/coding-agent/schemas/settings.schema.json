@@ -11,10 +11,6 @@
     "lastChangelogVersion": {
       "type": "string"
     },
-    "radiusIntroShown": {
-      "type": "boolean",
-      "description": "The Pi to Radius startup animation has played; remove to play it again."
-    },
     "extensionChangelogVersions": {
       "type": "object",
       "patternProperties": {
@@ -67,10 +63,6 @@
       "anyOf": [
         {
           "type": "string",
-          "const": "auto"
-        },
-        {
-          "type": "string",
           "const": "gist"
         },
         {
@@ -78,8 +70,8 @@
           "const": "radius"
         }
       ],
-      "description": "Destination used by /share. \"auto\" uses Radius when authenticated and otherwise creates a GitHub gist.",
-      "default": "auto"
+      "description": "Destination used by /share: a private GitHub gist, or \"radius\" for a Radius artifact.",
+      "default": "gist"
     },
     "steeringMode": {
       "anyOf": [
