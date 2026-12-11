@@ -11,6 +11,8 @@
 
 - Removed the fullscreen Pi to Radius animation that played on first start and offered the Radius sign-up, the `/radius` command, and the `radiusIntroShown` setting
 - Removed the extra animated "Sign in with Radius" option and the Radius pitch from the `/login` menus; Radius stays available as an ordinary provider (`/login radius`)
+- Removed the automatic `pi.dev` latest-version check on interactive start and its "Update Available" notice, and the `PI_SKIP_VERSION_CHECK` environment variable; `pi update` still looks up the latest version when run
+- Removed the hidden `/dementedelves` command and its Earendil announcement
 
 ### Fixed
 
